@@ -1,1 +1,73 @@
 @import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  scrollbar-color: rgb(100 116 139 / 45%) transparent;
+  scrollbar-width: thin;
+}
+
+html[data-text-size="large"] {
+  font-size: 112.5%;
+}
+
+html[data-text-size="larger"] {
+  font-size: 125%;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background: rgb(100 116 139 / 45%);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(71 85 105 / 85%);
+  background-clip: content-box;
+}
+
+html[data-contrast="high"] a:not([data-no-contrast]) {
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.18em;
+}
+
+html[data-contrast="high"] :focus-visible {
+  outline: 3px solid #facc15 !important;
+  outline-offset: 3px !important;
+}
+
+html[data-contrast="high"] .text-slate-400,
+html[data-contrast="high"] .text-slate-500,
+html[data-contrast="high"] .text-slate-600 {
+  color: #1e293b !important;
+}
+
+html[data-contrast="high"] .bg-slate-950 .text-slate-300,
+html[data-contrast="high"] .bg-slate-950 .text-slate-400,
+html[data-contrast="high"] .bg-slate-950 .text-slate-500,
+html[data-contrast="high"] .bg-slate-900 .text-slate-300,
+html[data-contrast="high"] .bg-slate-900 .text-slate-400,
+html[data-contrast="high"] .bg-slate-900 .text-slate-500 {
+  color: #f8fafc !important;
+}
+
+html[data-motion="reduce"],
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

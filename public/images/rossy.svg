@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="66" x2="917" y1="38" y2="528" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#64748b"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="plate" x1="364" x2="605" y1="178" y2="408" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h960v560H0z"/>
+  <path d="M194 412h572" stroke="#fff" stroke-opacity=".26" stroke-linecap="round" stroke-width="4"/>
+  <ellipse cx="480" cy="372" fill="#0f172a" fill-opacity=".2" rx="221" ry="39"/>
+  <path d="M325 349h310l-24 110H349l-24-110Z" fill="#e2e8f0"/>
+  <path d="M353 459h230M373 460l-23 45M563 460l23 45" stroke="#fff" stroke-linecap="round" stroke-width="9"/>
+  <circle cx="480" cy="272" r="117" fill="url(#plate)"/>
+  <circle cx="480" cy="272" r="84" stroke="#94a3b8" stroke-width="5"/>
+  <path d="M438 272c18-33 42-35 59-4 18-29 40-25 55 4-20 34-43 50-58 50-16 0-39-16-56-50Z" fill="#64748b"/>
+  <circle cx="480" cy="259" r="19" fill="#f8fafc"/>
+  <path d="M298 222v127M277 222v44c0 12 9 21 21 21s21-9 21-21v-44M662 222v127M662 222c-25 20-31 50-29 78h29" stroke="#f8fafc" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <circle cx="738" cy="153" r="9" fill="#fff" fill-opacity=".75"/>
+  <path d="M214 160h48M238 136v48" stroke="#fff" stroke-opacity=".5" stroke-linecap="round" stroke-width="3"/>
+</svg>

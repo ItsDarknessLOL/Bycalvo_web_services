@@ -1,0 +1,317 @@
+<div class="fixed bottom-4 left-4 z-[90]">
+  <button
+    type="button"
+    data-accessibility-toggle
+    aria-label="Abrir opciones de accesibilidad"
+    aria-controls="accessibility-panel"
+    aria-expanded="false"
+    class="grid size-12 place-items-center rounded-full border border-slate-300 bg-white text-slate-900 shadow-lg shadow-slate-900/15 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+  >
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="size-6"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8 9h8M12 9v9m-4-4h8" />
+    </svg>
+  </button>
+
+  <section
+    id="accessibility-panel"
+    data-accessibility-panel
+    aria-labelledby="accessibility-title"
+    hidden
+    class="absolute bottom-16 left-0 w-[min(22rem,calc(100vw-2rem))] rounded-3xl border border-slate-200 bg-white p-5 text-slate-900 shadow-2xl shadow-slate-900/20"
+  >
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold tracking-[0.16em] text-slate-500 uppercase">
+          Personaliza tu experiencia
+        </p>
+        <h2 id="accessibility-title" class="mt-1 text-lg font-bold">
+          Accesibilidad
+        </h2>
+      </div>
+      <button
+        type="button"
+        data-accessibility-close
+        aria-label="Cerrar opciones de accesibilidad"
+        class="grid size-9 shrink-0 place-items-center rounded-full border border-slate-200 text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <fieldset class="mt-5">
+      <legend class="text-sm font-semibold">Tamaño del texto</legend>
+      <div class="mt-2 grid grid-cols-3 gap-2">
+        <button
+          type="button"
+          data-text-size="normal"
+          aria-pressed="true"
+          class="rounded-xl border border-slate-900 bg-slate-900 px-2 py-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+        >
+          Normal
+        </button>
+        <button
+          type="button"
+          data-text-size="large"
+          aria-pressed="false"
+          class="rounded-xl border border-slate-300 bg-white px-2 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+        >
+          Grande
+        </button>
+        <button
+          type="button"
+          data-text-size="larger"
+          aria-pressed="false"
+          class="rounded-xl border border-slate-300 bg-white px-2 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+        >
+          Muy grande
+        </button>
+      </div>
+    </fieldset>
+
+    <div class="mt-5 space-y-3 border-t border-slate-200 pt-4">
+      <button
+        type="button"
+        role="switch"
+        aria-checked="false"
+        data-accessibility-setting="contrast"
+        class="flex w-full items-center justify-between gap-4 rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-700"
+      >
+        <span>
+          <span class="block text-sm font-semibold">Contraste reforzado</span>
+          <span class="mt-0.5 block text-xs text-slate-600">
+            Enlaces y enfoque más visibles
+          </span>
+        </span>
+        <span
+          data-switch-indicator
+          aria-hidden="true"
+          class="grid h-6 w-11 shrink-0 items-center rounded-full bg-slate-300 p-0.5 transition-colors"
+        >
+          <span class="size-5 rounded-full bg-white shadow transition-transform"></span>
+        </span>
+      </button>
+
+      <button
+        type="button"
+        role="switch"
+        aria-checked="false"
+        data-accessibility-setting="motion"
+        class="flex w-full items-center justify-between gap-4 rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-700"
+      >
+        <span>
+          <span class="block text-sm font-semibold">Reducir movimiento</span>
+          <span class="mt-0.5 block text-xs text-slate-600">
+            Detiene animaciones y el video de portada
+          </span>
+        </span>
+        <span
+          data-switch-indicator
+          aria-hidden="true"
+          class="grid h-6 w-11 shrink-0 items-center rounded-full bg-slate-300 p-0.5 transition-colors"
+        >
+          <span class="size-5 rounded-full bg-white shadow transition-transform"></span>
+        </span>
+      </button>
+    </div>
+
+    <button
+      type="button"
+      data-accessibility-reset
+      class="mt-5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"
+    >
+      Restablecer opciones
+    </button>
+    <p class="mt-3 text-xs leading-relaxed text-slate-500">
+      Tus preferencias se guardan en este dispositivo.
+    </p>
+  </section>
+</div>
+
+<script>
+  type TextSize = "normal" | "large" | "larger";
+  type Preferences = {
+    textSize: TextSize;
+    highContrast: boolean;
+    reduceMotion: boolean;
+  };
+
+  const storageKey = "bycalvo-accessibility";
+  const textSizeButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-text-size]"),
+  );
+  const settings = Array.from(
+    document.querySelectorAll<HTMLButtonElement>(
+      "[data-accessibility-setting]",
+    ),
+  );
+  const panel =
+    document.querySelector<HTMLElement>("[data-accessibility-panel]");
+  const toggle =
+    document.querySelector<HTMLButtonElement>("[data-accessibility-toggle]");
+  const closeButton =
+    document.querySelector<HTMLButtonElement>("[data-accessibility-close]");
+  const resetButton =
+    document.querySelector<HTMLButtonElement>("[data-accessibility-reset]");
+  const systemPrefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  const defaultPreferences: Preferences = {
+    textSize: "normal",
+    highContrast: false,
+    reduceMotion: systemPrefersReducedMotion,
+  };
+
+  function isTextSize(value: unknown): value is TextSize {
+    return value === "normal" || value === "large" || value === "larger";
+  }
+
+  function readPreferences(): Preferences {
+    try {
+      const stored = localStorage.getItem(storageKey);
+      if (!stored) return { ...defaultPreferences };
+
+      const parsed = JSON.parse(stored) as Partial<Preferences>;
+      return {
+        textSize: isTextSize(parsed.textSize)
+          ? parsed.textSize
+          : defaultPreferences.textSize,
+        highContrast:
+          typeof parsed.highContrast === "boolean"
+            ? parsed.highContrast
+            : defaultPreferences.highContrast,
+        reduceMotion:
+          typeof parsed.reduceMotion === "boolean"
+            ? parsed.reduceMotion
+            : defaultPreferences.reduceMotion,
+      };
+    } catch (error) {
+      console.warn("No se pudieron leer las preferencias de accesibilidad.", error);
+      return { ...defaultPreferences };
+    }
+  }
+
+  let preferences = readPreferences();
+
+  function updateSwitch(
+    button: HTMLButtonElement,
+    enabled: boolean,
+  ) {
+    button.setAttribute("aria-checked", String(enabled));
+    const indicator = button.querySelector<HTMLElement>(
+      "[data-switch-indicator]",
+    );
+    const knob = indicator?.firstElementChild;
+    indicator?.classList.toggle("bg-slate-900", enabled);
+    indicator?.classList.toggle("bg-slate-300", !enabled);
+    knob?.classList.toggle("translate-x-5", enabled);
+  }
+
+  function applyPreferences(save = true) {
+    const root = document.documentElement;
+    root.dataset.textSize = preferences.textSize;
+    root.dataset.contrast = preferences.highContrast ? "high" : "normal";
+    root.dataset.motion = preferences.reduceMotion ? "reduce" : "full";
+
+    textSizeButtons.forEach((button) => {
+      const selected = button.dataset.textSize === preferences.textSize;
+      button.setAttribute("aria-pressed", String(selected));
+      button.classList.toggle("border-slate-900", selected);
+      button.classList.toggle("bg-slate-900", selected);
+      button.classList.toggle("text-white", selected);
+      button.classList.toggle("border-slate-300", !selected);
+      button.classList.toggle("bg-white", !selected);
+      button.classList.toggle("text-slate-800", !selected);
+    });
+
+    settings.forEach((button) => {
+      updateSwitch(
+        button,
+        button.dataset.accessibilitySetting === "contrast"
+          ? preferences.highContrast
+          : preferences.reduceMotion,
+      );
+    });
+
+    if (save) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(preferences));
+      } catch (error) {
+        console.warn("No se pudieron guardar las preferencias de accesibilidad.", error);
+      }
+    }
+
+    window.dispatchEvent(
+      new CustomEvent("bycalvo-motion-preference-change", {
+        detail: { reduceMotion: preferences.reduceMotion },
+      }),
+    );
+  }
+
+  function closePanel(restoreFocus = true) {
+    if (!panel || !toggle) return;
+    panel.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    if (restoreFocus) toggle.focus({ preventScroll: true });
+  }
+
+  applyPreferences(false);
+
+  textSizeButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (isTextSize(button.dataset.textSize)) {
+        preferences.textSize = button.dataset.textSize;
+        applyPreferences();
+      }
+    });
+  });
+
+  settings.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.dataset.accessibilitySetting === "contrast") {
+        preferences.highContrast = !preferences.highContrast;
+      } else {
+        preferences.reduceMotion = !preferences.reduceMotion;
+      }
+      applyPreferences();
+    });
+  });
+
+  toggle?.addEventListener("click", () => {
+    if (!panel) return;
+    panel.hidden = !panel.hidden;
+    const isOpen = !panel.hidden;
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) {
+      window.dispatchEvent(new Event("bycalvo-close-chat"));
+      panel
+        .querySelector<HTMLButtonElement>("[data-text-size='normal']")
+        ?.focus({ preventScroll: true });
+    }
+  });
+
+  closeButton?.addEventListener("click", closePanel);
+  window.addEventListener("bycalvo-close-accessibility", () => {
+    closePanel(false);
+  });
+  resetButton?.addEventListener("click", () => {
+    preferences = { ...defaultPreferences };
+    applyPreferences();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && panel && !panel.hidden) {
+      event.preventDefault();
+      closePanel();
+    }
+  });
+</script>

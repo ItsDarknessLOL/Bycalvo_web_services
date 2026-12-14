@@ -1,0 +1,662 @@
+---
+import "../styles/global.css";
+import NavBar from "../components/NavBar.astro";
+
+const currentYear = new Date().getFullYear();
+const amounts = [50, 100, 250];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta
+      name="description"
+      content="Apoya los proyectos y el contenido de Bycalvo Web Services con una donación segura."
+    />
+    <meta name="theme-color" content="#f8fafc" />
+    <title>Donar | Bycalvo Web Services</title>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900">
+    <NavBar />
+    <main id="main-content">
+      <section class="relative isolate overflow-hidden bg-slate-950 text-white">
+        <div
+          aria-hidden="true"
+          class="absolute -top-32 right-[-8rem] -z-10 size-[30rem] rounded-full bg-fuchsia-500/25 blur-3xl"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="absolute -bottom-48 left-[-6rem] -z-10 size-[28rem] rounded-full bg-cyan-400/20 blur-3xl"
+        ></div>
+        <div class="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
+          <div class="max-w-2xl">
+            <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-slate-200 uppercase backdrop-blur">
+              <span class="size-2 rounded-full bg-cyan-300"></span>
+              Apoya lo que hacemos
+            </p>
+            <h1 class="mt-6 text-4xl font-bold tracking-tight sm:text-6xl">
+              Ayúdanos a crear{" "}
+              <span class="bg-gradient-to-r from-cyan-300 via-sky-300 to-fuchsia-300 bg-clip-text text-transparent">
+                lo que sigue.
+              </span>
+            </h1>
+            <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
+              Cada aportación impulsa nuevos proyectos, herramientas y contenido
+              para la comunidad de Bycalvo.
+            </p>
+            <ul class="mt-8 grid gap-4 text-sm text-slate-200 sm:grid-cols-2">
+              <li class="flex items-center gap-3">
+                <span class="grid size-8 place-items-center rounded-xl bg-white/10 text-cyan-200" aria-hidden="true">01</span>
+                Desarrollo de proyectos
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="grid size-8 place-items-center rounded-xl bg-white/10 text-fuchsia-200" aria-hidden="true">02</span>
+                Creación de contenido
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="grid size-8 place-items-center rounded-xl bg-white/10 text-violet-200" aria-hidden="true">03</span>
+                Nuevas ideas y experiencias
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="grid size-8 place-items-center rounded-xl bg-white/10 text-sky-200" aria-hidden="true">04</span>
+                Mejoras para la comunidad
+              </li>
+            </ul>
+          </div>
+
+          <section
+            aria-labelledby="donation-title"
+            class="rounded-[2rem] border border-white/70 bg-white p-6 text-slate-900 shadow-2xl shadow-black/25 sm:p-8"
+          >
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="text-sm font-bold tracking-[0.15em] text-slate-500 uppercase">
+                  Tu apoyo
+                </p>
+                <h2 id="donation-title" class="mt-2 text-2xl font-bold tracking-tight">
+                  Elige cómo donar
+                </h2>
+              </div>
+              <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-cyan-100 to-fuchsia-100 text-xl" aria-hidden="true">
+                ✦
+              </span>
+            </div>
+
+            <nav aria-label="Frecuencia de donación" class="mt-6 grid grid-cols-2 rounded-2xl bg-slate-100 p-1">
+              <a
+                href="/donar?frequency=once"
+                data-frequency="once"
+                class="rounded-xl px-3 py-3 text-center text-sm font-semibold transition-colors"
+              >
+                Una vez
+              </a>
+              <a
+                href="/donar?frequency=monthly"
+                data-frequency="monthly"
+                class="rounded-xl px-3 py-3 text-center text-sm font-semibold transition-colors"
+              >
+                Cada mes
+              </a>
+            </nav>
+
+            <p id="frequency-description" class="mt-4 text-sm leading-relaxed text-slate-600">
+              Elige un importe y apoya nuestros proyectos con una sola aportación.
+            </p>
+
+            <fieldset class="mt-6">
+              <legend class="text-sm font-semibold text-slate-800">
+                Selecciona un importe en MXN
+              </legend>
+              <div class="mt-3 grid grid-cols-3 gap-3">
+                {amounts.map((amount) => (
+                  <button
+                    type="button"
+                    data-amount={amount}
+                    aria-pressed={amount === 100 ? "true" : "false"}
+                    class:list={[
+                      "rounded-2xl border px-3 py-3 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800",
+                      amount === 100
+                        ? "border-slate-950 bg-slate-950 text-white"
+                        : "border-slate-200 bg-white text-slate-700 hover:border-slate-400",
+                    ]}
+                  >
+                    ${amount}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            <div id="custom-amount-wrap" class="mt-4">
+              <label for="custom-amount" class="text-sm font-semibold text-slate-800">
+                O elige otro importe
+              </label>
+              <div class="mt-2 flex items-center rounded-2xl border border-slate-200 bg-white focus-within:border-slate-500 focus-within:ring-2 focus-within:ring-slate-200">
+                <span class="pl-4 font-semibold text-slate-500" aria-hidden="true">$</span>
+                <input
+                  id="custom-amount"
+                  name="custom-amount"
+                  type="number"
+                  min="10"
+                  max="50000"
+                  step="1"
+                  inputmode="decimal"
+                  placeholder="Otro importe"
+                  class="w-full rounded-2xl border-0 bg-transparent px-3 py-3 text-slate-900 outline-none"
+                  aria-describedby="amount-help"
+                />
+                <span class="pr-4 text-sm font-medium text-slate-500">MXN</span>
+              </div>
+              <p id="amount-help" class="mt-2 text-xs text-slate-500">
+                Donación única: mínimo $10 MXN.
+              </p>
+            </div>
+
+            <div class="my-6 h-px bg-slate-200"></div>
+            <div id="payment-options" class="space-y-4">
+              <div id="card-payment" class="hidden">
+                <p class="mb-3 text-sm font-semibold text-slate-800">
+                  Tarjeta de crédito o débito
+                </p>
+                <div class="space-y-3">
+                  <div id="card-name-field" class="paypal-card-field rounded-2xl border border-slate-200 px-4 py-3"></div>
+                  <div id="card-number-field" class="paypal-card-field rounded-2xl border border-slate-200 px-4 py-3"></div>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div id="card-expiry-field" class="paypal-card-field rounded-2xl border border-slate-200 px-4 py-3"></div>
+                    <div id="card-cvv-field" class="paypal-card-field rounded-2xl border border-slate-200 px-4 py-3"></div>
+                  </div>
+                </div>
+                <button
+                  id="card-submit"
+                  type="button"
+                  class="mt-4 w-full rounded-full bg-slate-950 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  Donar $100 MXN con tarjeta
+                </button>
+              </div>
+              <div id="paypal-payment">
+                <p class="mb-3 text-sm font-semibold text-slate-800">
+                  También puedes donar con PayPal
+                </p>
+                <div id="paypal-button-container"></div>
+              </div>
+            </div>
+            <p
+              id="payment-status"
+              class="mt-4 min-h-6 text-sm text-slate-600"
+              role="status"
+              aria-live="polite"
+            >
+              Cargando opciones de pago seguras…
+            </p>
+            <p class="mt-5 text-xs leading-relaxed text-slate-500">
+              El pago se procesa en PayPal. Bycalvo no almacena los datos de tu
+              tarjeta. PayPal puede aplicar comisiones de procesamiento.
+            </p>
+          </section>
+        </div>
+      </section>
+
+      <section class="px-5 py-16 sm:px-8 sm:py-20">
+        <div class="mx-auto grid max-w-7xl gap-5 md:grid-cols-3">
+          <article class="rounded-3xl border border-slate-200 bg-white p-6">
+            <span class="text-xs font-bold tracking-[0.16em] text-cyan-700 uppercase">01 · Seguro</span>
+            <h2 class="mt-3 text-lg font-bold">Pago protegido por PayPal</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Las tarjetas se ingresan en campos alojados por PayPal, no en nuestros servidores.
+            </p>
+          </article>
+          <article class="rounded-3xl border border-slate-200 bg-white p-6">
+            <span class="text-xs font-bold tracking-[0.16em] text-fuchsia-700 uppercase">02 · Flexible</span>
+            <h2 class="mt-3 text-lg font-bold">Tú eliges cuánto aportar</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Haz una aportación única personalizada o elige una cantidad mensual.
+            </p>
+          </article>
+          <article class="rounded-3xl border border-slate-200 bg-white p-6">
+            <span class="text-xs font-bold tracking-[0.16em] text-violet-700 uppercase">03 · Claro</span>
+            <h2 class="mt-3 text-lg font-bold">Sin cargos ocultos de Bycalvo</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              La cantidad elegida se envía a PayPal; cualquier comisión del procesador depende de sus tarifas.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-slate-950 text-white">
+      <div class="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
+        <div>
+          <a href="/" class="text-lg font-bold tracking-wide">Bycalvo Web Services</a>
+          <p class="mt-2 text-sm text-slate-400">Gracias por ayudarnos a seguir creando.</p>
+        </div>
+        <nav aria-label="Enlaces del pie de página">
+          <ul class="flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-300">
+            <li><a class="transition-colors hover:text-white" href="/">Inicio</a></li>
+            <li><a class="transition-colors hover:text-white" href="/servicios">Servicios</a></li>
+            <li><a class="transition-colors hover:text-white" href="/sobre_nosotros">Sobre nosotros</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="border-t border-white/10">
+        <p class="mx-auto max-w-7xl px-5 py-4 text-xs text-slate-500 sm:px-8">
+          © {currentYear} Bycalvo Web Services. Todos los derechos reservados.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      type Frequency = "once" | "monthly";
+
+      type PayPalApproval = {
+        orderID?: string;
+        subscriptionID?: string;
+      };
+
+      type SubscriptionActions = {
+        subscription: {
+          create: (options: { plan_id: string }) => Promise<string>;
+        };
+      };
+
+      type PayPalButtonOptions = {
+        style?: {
+          layout?: "vertical";
+          shape?: "rect";
+          label?: "paypal";
+          height?: number;
+        };
+        createOrder?: () => Promise<string>;
+        createSubscription?: (
+          data: unknown,
+          actions: SubscriptionActions,
+        ) => Promise<string>;
+        onApprove?: (data: PayPalApproval) => Promise<void>;
+        onError?: (error: unknown) => void;
+      };
+
+      type CardFieldComponent = {
+        render: (selector: string) => Promise<void>;
+      };
+
+      type PayPalCardFields = {
+        isEligible: () => boolean;
+        NameField: () => CardFieldComponent;
+        NumberField: () => CardFieldComponent;
+        ExpiryField: () => CardFieldComponent;
+        CVVField: () => CardFieldComponent;
+        submit: () => Promise<unknown>;
+      };
+
+      type PayPalNamespace = {
+        Buttons: (
+          options: PayPalButtonOptions,
+        ) => { render: (selector: string) => Promise<void> };
+        CardFields: (
+          options: PayPalButtonOptions,
+        ) => PayPalCardFields;
+      };
+
+      type PayPalConfig = {
+        configured: boolean;
+        clientId: string | null;
+        monthlyPlans: Record<number, string | null>;
+      };
+
+      declare global {
+        interface Window {
+          paypal?: PayPalNamespace;
+        }
+      }
+
+      const currentUrl = new URL(window.location.href);
+      const frequency: Frequency =
+        currentUrl.searchParams.get("frequency") === "monthly"
+          ? "monthly"
+          : "once";
+      const amountButtons = Array.from(
+        document.querySelectorAll<HTMLButtonElement>("[data-amount]"),
+      );
+      const customAmountWrap = document.querySelector<HTMLElement>(
+        "#custom-amount-wrap",
+      );
+      const customAmountInput =
+        document.querySelector<HTMLInputElement>("#custom-amount");
+      const cardPayment = document.querySelector<HTMLElement>("#card-payment");
+      const cardSubmit =
+        document.querySelector<HTMLButtonElement>("#card-submit");
+      const paymentStatus = document.querySelector<HTMLElement>(
+        "#payment-status",
+      );
+      const frequencyDescription = document.querySelector<HTMLElement>(
+        "#frequency-description",
+      );
+      let selectedAmount = 100;
+
+      function showStatus(message: string, isError = false) {
+        if (!paymentStatus) return;
+        paymentStatus.textContent = message;
+        paymentStatus.className = isError
+          ? "mt-4 min-h-6 text-sm font-medium text-rose-700"
+          : "mt-4 min-h-6 text-sm text-slate-600";
+      }
+
+      function amountValue() {
+        if (frequency === "once" && customAmountInput?.value.trim()) {
+          return customAmountInput.value.trim();
+        }
+        return String(selectedAmount);
+      }
+
+      function isValidAmount(value: string) {
+        const amount = Number(value);
+        return (
+          Number.isFinite(amount) &&
+          amount >= 10 &&
+          amount <= 50000 &&
+          /^\d{1,5}(?:\.\d{1,2})?$/.test(value)
+        );
+      }
+
+      function updateSelectedAmount(button: HTMLButtonElement) {
+        const amount = Number(button.dataset.amount);
+        if (!Number.isFinite(amount)) return;
+        selectedAmount = amount;
+        amountButtons.forEach((amountButton) => {
+          const selected = amountButton === button;
+          amountButton.setAttribute("aria-pressed", String(selected));
+          amountButton.className = selected
+            ? "rounded-2xl border border-slate-950 bg-slate-950 px-3 py-3 text-sm font-bold text-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800"
+            : "rounded-2xl border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-700 transition hover:border-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800";
+        });
+        if (customAmountInput) customAmountInput.value = "";
+        if (cardSubmit) {
+          cardSubmit.textContent = `Donar ${formatAmount(String(amount))} con tarjeta`;
+        }
+      }
+
+      function formatAmount(value: string) {
+        const amount = Number(value);
+        if (!Number.isFinite(amount)) return "$100 MXN";
+        return new Intl.NumberFormat("es-MX", {
+          style: "currency",
+          currency: "MXN",
+          maximumFractionDigits: 2,
+        }).format(amount);
+      }
+
+      async function loadPayPalSdk(
+        clientId: string,
+        selectedFrequency: Frequency,
+      ) {
+        const script = document.createElement("script");
+        const parameters = new URLSearchParams({
+          "client-id": clientId,
+          components:
+            selectedFrequency === "once" ? "buttons,card-fields" : "buttons",
+          currency: "MXN",
+          intent: selectedFrequency === "once" ? "capture" : "subscription",
+        });
+        if (selectedFrequency === "monthly") parameters.set("vault", "true");
+        script.src = `https://www.paypal.com/sdk/js?${parameters.toString()}`;
+        script.async = true;
+        await new Promise<void>((resolve, reject) => {
+          script.addEventListener("load", () => resolve(), { once: true });
+          script.addEventListener(
+            "error",
+            () => reject(new Error("No se pudo cargar PayPal.")),
+            { once: true },
+          );
+          document.head.append(script);
+        });
+        if (!window.paypal) {
+          throw new Error("PayPal no pudo iniciar el checkout.");
+        }
+        return window.paypal;
+      }
+
+      async function createOrder() {
+        const amount = amountValue();
+        if (!isValidAmount(amount)) {
+          showStatus(
+            "Elige un importe entre $10 y $50,000 MXN, con máximo dos decimales.",
+            true,
+          );
+          throw new Error("Importe de donación no válido.");
+        }
+
+        const response = await fetch("/api/paypal/orders", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ amount }),
+        });
+        const result = (await response.json()) as {
+          id?: string;
+          error?: string;
+        };
+        if (!response.ok || !result.id) {
+          throw new Error(result.error ?? "No se pudo iniciar el pago.");
+        }
+        return result.id;
+      }
+
+      async function captureOrder(orderID: string) {
+        const response = await fetch("/api/paypal/orders/capture", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ orderID }),
+        });
+        const result = (await response.json()) as {
+          status?: string;
+          error?: string;
+        };
+        if (!response.ok || result.status !== "COMPLETED") {
+          throw new Error(result.error ?? "No se pudo confirmar la donación.");
+        }
+        showStatus(`¡Gracias por tu donación de ${formatAmount(amountValue())}!`);
+      }
+
+      async function startCheckout() {
+        const configResponse = await fetch("/api/paypal/config", {
+          cache: "no-store",
+        });
+        const config = (await configResponse.json()) as PayPalConfig;
+        if (!configResponse.ok || !config.configured || !config.clientId) {
+          showStatus(
+            "Los pagos aún no están configurados. Por ahora puedes volver más tarde.",
+            true,
+          );
+          return;
+        }
+
+        const paypal = await loadPayPalSdk(config.clientId, frequency);
+        const onError = (error: unknown) => {
+          console.error("PayPal checkout error.", error);
+          showStatus(
+            "No se pudo completar el pago. Revisa los datos o inténtalo de nuevo.",
+            true,
+          );
+        };
+
+        if (frequency === "once") {
+          const cardFields = paypal.CardFields({
+            createOrder,
+            onApprove: async (data) => {
+              if (!data.orderID) throw new Error("PayPal no devolvió la orden.");
+              await captureOrder(data.orderID);
+            },
+            onError,
+          });
+
+          if (cardFields.isEligible() && cardPayment) {
+            cardPayment.classList.remove("hidden");
+            await Promise.all([
+              cardFields.NameField().render("#card-name-field"),
+              cardFields.NumberField().render("#card-number-field"),
+              cardFields.ExpiryField().render("#card-expiry-field"),
+              cardFields.CVVField().render("#card-cvv-field"),
+            ]);
+            cardSubmit?.addEventListener("click", async () => {
+              if (cardSubmit) cardSubmit.disabled = true;
+              try {
+                await cardFields.submit();
+              } catch {
+                showStatus(
+                  "No se pudo procesar la tarjeta. Verifica los datos e inténtalo de nuevo.",
+                  true,
+                );
+              } finally {
+                if (cardSubmit) cardSubmit.disabled = false;
+              }
+            });
+          } else {
+            showStatus(
+              "El pago con tarjeta directa no está habilitado para esta cuenta. Puedes continuar con PayPal.",
+            );
+          }
+
+          await paypal.Buttons({
+            style: {
+              layout: "vertical",
+              shape: "rect",
+              label: "paypal",
+              height: 48,
+            },
+            createOrder,
+            onApprove: async (data) => {
+              if (!data.orderID) throw new Error("PayPal no devolvió la orden.");
+              await captureOrder(data.orderID);
+            },
+            onError,
+          }).render("#paypal-button-container");
+          if (cardFields.isEligible()) {
+            showStatus("Elige tarjeta o PayPal para completar tu donación.");
+          }
+          return;
+        }
+
+        const paypalButtons = document.querySelector<HTMLElement>(
+          "#paypal-button-container",
+        );
+        const availablePlans = Object.values(config.monthlyPlans).filter(
+          (planId): planId is string => Boolean(planId),
+        );
+        if (availablePlans.length === 0) {
+          showStatus(
+            "Las donaciones mensuales aún no están configuradas. Puedes elegir una donación única.",
+            true,
+          );
+          if (paypalButtons) paypalButtons.hidden = true;
+          return;
+        }
+
+        await paypal.Buttons({
+          style: {
+            layout: "vertical",
+            shape: "rect",
+            label: "paypal",
+            height: 48,
+          },
+          createSubscription: (_data, actions) => {
+            const planId = config.monthlyPlans[selectedAmount];
+            if (!planId) {
+              throw new Error("Ese importe mensual todavía no está disponible.");
+            }
+            return actions.subscription.create({ plan_id: planId });
+          },
+          onApprove: async (data) => {
+            if (!data.subscriptionID) {
+              throw new Error("PayPal no devolvió la suscripción.");
+            }
+            const response = await fetch(
+              "/api/paypal/subscriptions/verify",
+              {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({
+                  subscriptionID: data.subscriptionID,
+                }),
+              },
+            );
+            const result = (await response.json()) as {
+              status?: string;
+              error?: string;
+            };
+            if (!response.ok || result.status !== "ACTIVE") {
+              throw new Error(
+                result.error ?? "No se pudo confirmar la suscripción.",
+              );
+            }
+            showStatus(
+              `¡Gracias! Tu donación mensual de ${formatAmount(String(selectedAmount))} está activa.`,
+            );
+          },
+          onError,
+        }).render("#paypal-button-container");
+        showStatus(
+          "Elige una cantidad mensual y continúa con el checkout seguro de PayPal.",
+        );
+      }
+
+      amountButtons.forEach((button) => {
+        button.addEventListener("click", () => updateSelectedAmount(button));
+      });
+
+      document.querySelectorAll<HTMLAnchorElement>("[data-frequency]").forEach(
+        (link) => {
+          const selected = link.dataset.frequency === frequency;
+          link.className = selected
+            ? "rounded-xl bg-white px-3 py-3 text-center text-sm font-semibold text-slate-950 shadow-sm transition-colors"
+            : "rounded-xl px-3 py-3 text-center text-sm font-semibold text-slate-500 transition-colors hover:text-slate-900";
+          if (selected) link.setAttribute("aria-current", "page");
+        },
+      );
+
+      if (frequency === "monthly") {
+        if (customAmountWrap) customAmountWrap.hidden = true;
+        if (frequencyDescription) {
+          frequencyDescription.textContent =
+            "Elige una cantidad mensual. Puedes cancelar tu suscripción desde tu cuenta de PayPal.";
+        }
+        const amountHelp = document.querySelector<HTMLElement>("#amount-help");
+        if (amountHelp) {
+          amountHelp.textContent =
+            "La suscripción mensual se cobrará automáticamente hasta que la canceles en PayPal.";
+        }
+      }
+
+      if (customAmountInput) {
+        customAmountInput.addEventListener("input", () => {
+          if (customAmountInput.value.trim()) {
+            amountButtons.forEach((button) => {
+              button.setAttribute("aria-pressed", "false");
+              button.className =
+                "rounded-2xl border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-700 transition hover:border-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800";
+            });
+          } else {
+            const defaultAmount = amountButtons.find(
+              (button) => Number(button.dataset.amount) === selectedAmount,
+            );
+            if (defaultAmount) updateSelectedAmount(defaultAmount);
+          }
+          if (cardSubmit) {
+            cardSubmit.textContent = `Donar ${formatAmount(amountValue())} con tarjeta`;
+          }
+        });
+      }
+
+      if (cardSubmit) {
+        cardSubmit.textContent = `Donar ${formatAmount(String(selectedAmount))} con tarjeta`;
+      }
+
+      startCheckout().catch((error: unknown) => {
+        console.error("Unable to initialize PayPal checkout.", error);
+        showStatus(
+          "No se pudieron cargar las opciones de pago. Inténtalo de nuevo más tarde.",
+          true,
+        );
+      });
+    </script>
+  </body>
+</html>
